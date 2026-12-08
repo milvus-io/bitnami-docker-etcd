@@ -7,10 +7,10 @@ LABEL maintainer="Team DevOps of Zilliz <devops@zilliz.com" \
       org.opencontainers.image.description="Application packaged by Bitnami, polished by zilliztech" \
       org.opencontainers.image.licenses="Apache-2.0" \
       org.opencontainers.image.source="https://github.com/milvus-io/bitnami-docker-etcd" \
-      org.opencontainers.image.ref.name="3.5.36-r1" \
+      org.opencontainers.image.ref.name="3.5.36-r2" \
       org.opencontainers.image.title="etcd" \
       org.opencontainers.image.vendor="VMware, Inc." \
-      org.opencontainers.image.version="3.5.36-r1"
+      org.opencontainers.image.version="3.5.36-r2"
 
 ENV HOME="/" \
     OS_ARCH_RAW="${TARGETARCH}" \
