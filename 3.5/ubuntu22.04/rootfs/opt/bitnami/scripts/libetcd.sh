@@ -207,7 +207,8 @@ etcd_start_bg() {
     local start_command=("etcd")
     am_i_root && start_command=("gosu" "$ETCD_DAEMON_USER" "${start_command[@]}")
     [[ -f "$ETCD_CONF_FILE" ]] && start_command+=("--config-file" "$ETCD_CONF_FILE")
-    debug_execute "${start_command[@]}" &
+    # Keep the credential in the setup shell for authenticated etcdctl calls.
+    debug_execute env -u ETCD_ROOT_PASSWORD "${start_command[@]}" &
     sleep 3
 }
 
@@ -662,9 +663,8 @@ add_self_to_cluster() {
     # only send req to healthy nodes
     local member_id="$(get_member_id)"
     if is_empty_value "$member_id"; then
-        info "Start adding self to cluster using etcdctl..."
+        info "Adding member ${ETCD_NAME} through endpoints ${ETCD_ACTIVE_ENDPOINTS}"
         extra_flags+=("--endpoints=${ETCD_ACTIVE_ENDPOINTS}" "--peer-urls=$ETCD_INITIAL_ADVERTISE_PEER_URLS")
-        info "Calling: etcdctl member add "$ETCD_NAME" "${extra_flags[@]}"..."
         while ! etcdctl member add "$ETCD_NAME" "${extra_flags[@]}"  | grep "^ETCD_" > "$ETCD_NEW_MEMBERS_ENV_FILE"; do
             warn "Failed to add self to cluster, keeping trying..."
             sleep 10
